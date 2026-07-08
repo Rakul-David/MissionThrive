@@ -6,17 +6,19 @@ GitHub Actions for CI/CD. Your SQL Server already runs in Docker on the VPS.
 ## Architecture
 
 ```
-              ┌──────────────────── VPS (Contabo) ────────────────────┐
-Browser ─80─▶ │  web (nginx)                                          │
-              │    ├─ serves the Angular SPA                          │
-              │    └─ proxies /api ─▶ api (.NET 10, :8080)            │
-              │                          └─ SQL Server (your existing │
-              │                             Docker container, :1433)  │
-              └───────────────────────────────────────────────────────┘
+                ┌──────────────────── VPS (Contabo) ──────────────────────┐
+Browser ─443──▶ │  caddy (auto-HTTPS) ─▶ web (nginx)                       │
+        ─80───▶ │   (redirects to 443)     ├─ serves the Angular SPA       │
+                │                          └─ proxies /api ─▶ api (:8080)  │
+                │                                   └─ SQL Server (your     │
+                │                                      Docker container)    │
+                └──────────────────────────────────────────────────────────┘
 ```
 
-Because nginx serves the SPA **and** proxies `/api`, the whole site is one origin
-— no CORS issues, and the browser never talks to the API directly.
+- **Caddy** terminates TLS and auto-obtains/renews a Let's Encrypt certificate for
+  your domain; HTTP is auto-redirected to HTTPS.
+- **nginx** serves the SPA **and** proxies `/api`, so the whole site is one origin
+  — no CORS issues, and the browser never talks to the API directly.
 
 ## Files
 
@@ -35,7 +37,12 @@ Because nginx serves the SPA **and** proxies `/api`, the whole site is one origi
    ```bash
    curl -fsSL https://get.docker.com | sh
    ```
-2. **Open port 80** in the Contabo firewall / VPS firewall.
+2. **Open ports 80 and 443** in the Contabo firewall / VPS firewall
+   (port 80 is required for the Let's Encrypt certificate challenge; 443 serves HTTPS).
+3. **Point your domain at the VPS.** In your DNS provider (e.g. GoDaddy), add an
+   **A record** for your chosen host (e.g. `arise`) → `217.216.79.213`. Wait for it
+   to resolve (`nslookup arise.yourdomain.com`) before the first deploy, otherwise
+   Caddy can't obtain the certificate.
 
 That's it for the VPS — the pipeline creates `~/arise`, writes `.env` from your
 GitHub Secrets, and pulls/starts the containers. You do **not** need to pre-create
@@ -54,7 +61,8 @@ Add these under **Repo → Settings → Secrets and variables → Actions → Ne
 | `VPS_PORT` | *(optional)* SSH port if not 22 |
 | `DB_CONNECTION_STRING` | Full SQL connection string (see below) |
 | `REDIRECT_URL` | Post-registration redirect, e.g. `https://missionthrive.org/thank-you` |
-| `PUBLIC_ORIGIN` | Public site URL, e.g. `http://217.216.79.213` |
+| `PUBLIC_ORIGIN` | Public site URL, e.g. `https://arise.yourdomain.com` |
+| `SITE_DOMAIN` | The domain Caddy gets the HTTPS cert for, e.g. `arise.yourdomain.com` |
 
 Example `DB_CONNECTION_STRING` (SQL reachable at the VPS IP:1433):
 ```

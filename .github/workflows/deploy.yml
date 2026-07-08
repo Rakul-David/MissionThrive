@@ -80,14 +80,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Copy compose file to VPS
+      - name: Copy compose + Caddy config to VPS
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_PORT || 22 }}
-          source: "deploy/docker-compose.yml"
+          source: "deploy/docker-compose.yml,deploy/Caddyfile"
           target: "arise"
           strip_components: 1
 
@@ -98,7 +98,7 @@ jobs:
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_PORT || 22 }}
-          envs: API_IMAGE,WEB_IMAGE,IMAGE_TAG,GHCR_USER,GHCR_TOKEN,DB_CONNECTION_STRING,REDIRECT_URL,PUBLIC_ORIGIN
+          envs: API_IMAGE,WEB_IMAGE,IMAGE_TAG,GHCR_USER,GHCR_TOKEN,DB_CONNECTION_STRING,REDIRECT_URL,PUBLIC_ORIGIN,SITE_DOMAIN
           script: |
             set -e
             mkdir -p ~/arise && cd ~/arise
@@ -107,6 +107,7 @@ jobs:
               printf 'DB_CONNECTION_STRING=%s\n' "$DB_CONNECTION_STRING"
               printf 'REDIRECT_URL=%s\n' "$REDIRECT_URL"
               printf 'PUBLIC_ORIGIN=%s\n' "$PUBLIC_ORIGIN"
+              printf 'SITE_DOMAIN=%s\n' "$SITE_DOMAIN"
             } > .env
             chmod 600 .env
             echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
@@ -123,3 +124,4 @@ jobs:
           DB_CONNECTION_STRING: ${{ secrets.DB_CONNECTION_STRING }}
           REDIRECT_URL: ${{ secrets.REDIRECT_URL }}
           PUBLIC_ORIGIN: ${{ secrets.PUBLIC_ORIGIN }}
+          SITE_DOMAIN: ${{ secrets.SITE_DOMAIN }}

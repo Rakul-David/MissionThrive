@@ -1,0 +1,21 @@
+# Caddy automatically obtains and renews a Let's Encrypt certificate for
+# SITE_DOMAIN (requires the domain's DNS A record to point at this VPS and
+# ports 80 + 443 to be reachable from the internet).
+#
+# HTTP is automatically redirected to HTTPS.
+
+{$SITE_DOMAIN} {
+	encode gzip zstd
+
+	# Forward everything to the nginx container (SPA + /api proxy).
+	reverse_proxy web:80
+
+	# Security headers.
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+}

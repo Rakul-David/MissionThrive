@@ -1,16 +1,17 @@
 # Production stack for the Contabo VPS.
 # Images are built and pushed by GitHub Actions; this file only pulls & runs them.
 #
+# Caddy terminates TLS (automatic Let's Encrypt certificate for $SITE_DOMAIN) and
+# proxies to the nginx `web` container, which serves the SPA and proxies /api to
+# the .NET `api` container.
+#
 # Values come from two places:
-#   - `.env` (persistent, on the VPS) holds secrets: DB connection, redirect URL, origin.
+#   - `.env` (written by the CI deploy step from GitHub Secrets): DB connection,
+#     redirect URL, public origin, and SITE_DOMAIN.
 #   - API_IMAGE / WEB_IMAGE / IMAGE_TAG are injected by the CI deploy step.
 #
 # Your SQL Server already runs in Docker. The API reaches it via the connection
-# string in DB_CONNECTION_STRING. Two common options:
-#   1. SQL publishes port 1433 on the host  -> use Server=host.docker.internal,1433
-#      (works because of the extra_hosts mapping below).
-#   2. Put the API on the same Docker network as SQL -> use the SQL container name.
-#      See the commented `networks` block.
+# string in DB_CONNECTION_STRING (e.g. Server=<vps-ip>,1433 or host.docker.internal,1433).
 
 services:
   api:
@@ -35,7 +36,6 @@ services:
       start_period: 60s
     networks:
       - arise
-      # - sqlnet   # uncomment to join your existing SQL network (option 2)
 
   web:
     image: ${WEB_IMAGE:-ghcr.io/owner/repo-web}:${IMAGE_TAG:-latest}
@@ -43,15 +43,34 @@ services:
     restart: unless-stopped
     depends_on:
       - api
-    ports:
-      - "80:80"
-      # - "443:443"  # add once you terminate TLS (Caddy/Traefik/nginx certs)
+    # No host port — Caddy fronts it on 80/443.
+    expose:
+      - "80"
     networks:
       - arise
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: arise-caddy
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - arise
+
+volumes:
+  caddy_data:
+  caddy_config:
 
 networks:
   arise:
     driver: bridge
-  # sqlnet:
-  #   external: true
-  #   name: <name-of-your-existing-sql-docker-network>
