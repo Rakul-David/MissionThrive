@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -16,7 +16,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 
 import { DigitsOnlyDirective } from './directives/digits-only.directive';
 import { OCCUPATION_OPTIONS, ENGAGEMENT_OPTIONS, REFERRAL_SOURCE_OPTIONS, OTHER_OPTION } from './models/registration-options';
-import { RegistrationCreateDto } from './models/registration.model';
+import { RegistrationCreateDto, RegistrationResponseDto } from './models/registration.model';
 import { RegisterService } from './services/register.service';
 import { SuccessDialogComponent } from './success-dialog/success-dialog.component';
 import { emailUniquenessValidator, mobileUniquenessValidator } from './validators/async-uniqueness.validators';
@@ -55,6 +55,13 @@ export class RegisterComponent implements OnInit {
   readonly engagementOptions = ENGAGEMENT_OPTIONS;
   readonly referralSourceOptions = REFERRAL_SOURCE_OPTIONS;
   readonly otherOption = OTHER_OPTION;
+
+  /** When true, the public hero is hidden and success emits an event instead of
+   *  showing the dialog + redirect (used by the admin "Add New Registration"). */
+  @Input() embedded = false;
+
+  /** Emits the created registration on success (embedded mode). */
+  @Output() registered = new EventEmitter<RegistrationResponseDto>();
 
   isSubmitting = false;
 
@@ -125,6 +132,12 @@ export class RegisterComponent implements OnInit {
       next: (response) => {
         this.isSubmitting = false;
         this.form.reset({ engagementTypes: [], consentGiven: false });
+
+        if (this.embedded) {
+          this.registered.emit(response);
+          return;
+        }
+
         this.dialog.open(SuccessDialogComponent, {
           data: { redirectUrl: response.redirectUrl },
           disableClose: true,

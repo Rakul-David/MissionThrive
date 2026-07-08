@@ -9,4 +9,8 @@ public interface IRegistrationService
     Task<bool> EmailExistsAsync(string email, CancellationToken cancellationToken = default);
 
     Task<bool> MobileExistsAsync(string mobile, CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<RegistrationListItemDto>> GetAllAsync(CancellationToken cancellationToken = default);
+
+    Task<RegistrationDetailDto?> GetByIdAsync(long registrationId, CancellationToken cancellationToken = default);
 }

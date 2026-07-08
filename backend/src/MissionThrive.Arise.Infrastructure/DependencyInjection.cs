@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using MissionThrive.Arise.Application.Interfaces;
 using MissionThrive.Arise.Infrastructure.Persistence;
 using MissionThrive.Arise.Infrastructure.Repositories;
+using MissionThrive.Arise.Infrastructure.Security;
 
 namespace MissionThrive.Arise.Infrastructure;
 
@@ -17,6 +18,7 @@ public static class DependencyInjection
                 sqlOptions => sqlOptions.MigrationsAssembly(typeof(AriseDbContext).Assembly.FullName)));
 
         services.AddScoped<IRegistrationRepository, RegistrationRepository>();
+        services.AddSingleton<IJwtTokenGenerator, JwtTokenGenerator>();
 
         return services;
     }

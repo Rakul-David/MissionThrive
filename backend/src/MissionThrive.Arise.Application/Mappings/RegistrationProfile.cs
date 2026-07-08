@@ -15,5 +15,16 @@ public class RegistrationProfile : Profile
 
         CreateMap<Registration, RegistrationResponseDto>()
             .ForMember(dest => dest.RedirectUrl, opt => opt.Ignore());
+
+        CreateMap<Registration, RegistrationListItemDto>();
+
+        CreateMap<Registration, RegistrationDetailDto>()
+            .ForMember(dest => dest.EngagementTypes,
+                opt => opt.MapFrom(src => src.Engagements.Select(e => e.EngagementType).ToList()))
+            .ForMember(dest => dest.EngagementOther,
+                opt => opt.MapFrom(src => src.Engagements
+                    .Where(e => e.EngagementOther != null)
+                    .Select(e => e.EngagementOther)
+                    .FirstOrDefault()));
     }
 }

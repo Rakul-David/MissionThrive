@@ -1,0 +1,92 @@
+<div class="page">
+  <div class="page__top">
+    <button mat-stroked-button class="back-btn" routerLink="/admin/registrations">
+      <mat-icon>arrow_back</mat-icon>
+      <span>Back to Registrations</span>
+    </button>
+  </div>
+
+  @if (isLoading()) {
+    <div class="state">
+      <mat-progress-spinner diameter="42" mode="indeterminate"></mat-progress-spinner>
+      <span>Loading registration...</span>
+    </div>
+  } @else if (loadError() || !registration()) {
+    <div class="state">
+      <mat-icon class="state__icon">error_outline</mat-icon>
+      <span>Registration not found or failed to load.</span>
+    </div>
+  } @else {
+    @let reg = registration()!;
+    <div class="detail-card">
+      <div class="detail-card__header">
+        <div class="avatar">{{ reg.fullName.charAt(0) }}</div>
+        <div>
+          <h1 class="detail-card__name">{{ reg.fullName }}</h1>
+          <p class="detail-card__meta">
+            Registered {{ reg.createdDate | date: 'dd MMMM yyyy, h:mm a' }}
+          </p>
+        </div>
+      </div>
+
+      <section class="detail-section">
+        <h2 class="detail-section__title">Contact</h2>
+        <div class="grid">
+          <div class="field"><span class="field__label">Mobile Number</span><span class="field__value">{{ reg.mobileNumber }}</span></div>
+          <div class="field"><span class="field__label">WhatsApp Number</span><span class="field__value">{{ reg.whatsAppNumber || '—' }}</span></div>
+          <div class="field"><span class="field__label">Email Address</span><span class="field__value">{{ reg.emailAddress }}</span></div>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2 class="detail-section__title">Occupation</h2>
+        <div class="grid">
+          <div class="field"><span class="field__label">Occupation</span><span class="field__value">{{ reg.occupation }}</span></div>
+          @if (reg.occupationOther) {
+            <div class="field"><span class="field__label">Specified</span><span class="field__value">{{ reg.occupationOther }}</span></div>
+          }
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2 class="detail-section__title">Current Engagement</h2>
+        @if (reg.engagementTypes.length) {
+          <div class="chips">
+            @for (type of reg.engagementTypes; track type) {
+              <span class="chip">{{ type }}</span>
+            }
+          </div>
+        } @else {
+          <span class="field__value">—</span>
+        }
+        @if (reg.engagementOther) {
+          <div class="field field--stacked">
+            <span class="field__label">Other</span><span class="field__value">{{ reg.engagementOther }}</span>
+          </div>
+        }
+      </section>
+
+      <section class="detail-section">
+        <h2 class="detail-section__title">Referral</h2>
+        <div class="grid">
+          <div class="field"><span class="field__label">Heard About ARISE</span><span class="field__value">{{ reg.referralSource }}</span></div>
+          @if (reg.referralSourceOther) {
+            <div class="field"><span class="field__label">Specified</span><span class="field__value">{{ reg.referralSourceOther }}</span></div>
+          }
+          <div class="field"><span class="field__label">Referred By</span><span class="field__value">{{ reg.referralPerson || '—' }}</span></div>
+          <div class="field"><span class="field__label">Referrer Mobile</span><span class="field__value">{{ reg.referralPersonMobile || '—' }}</span></div>
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2 class="detail-section__title">Consent</h2>
+        <div class="field">
+          <span class="field__value consent" [class.consent--yes]="reg.consentGiven">
+            <mat-icon>{{ reg.consentGiven ? 'check_circle' : 'cancel' }}</mat-icon>
+            {{ reg.consentGiven ? 'Consent given' : 'Not given' }}
+          </span>
+        </div>
+      </section>
+    </div>
+  }
+</div>

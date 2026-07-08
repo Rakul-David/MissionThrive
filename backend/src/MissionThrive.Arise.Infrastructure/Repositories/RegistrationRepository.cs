@@ -29,4 +29,16 @@ public class RegistrationRepository : IRegistrationRepository
 
     public Task SaveChangesAsync(CancellationToken cancellationToken = default)
         => _context.SaveChangesAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<Registration>> GetAllAsync(CancellationToken cancellationToken = default)
+        => await _context.Registrations
+            .AsNoTracking()
+            .OrderByDescending(r => r.CreatedDate)
+            .ToListAsync(cancellationToken);
+
+    public Task<Registration?> GetByIdAsync(long registrationId, CancellationToken cancellationToken = default)
+        => _context.Registrations
+            .AsNoTracking()
+            .Include(r => r.Engagements)
+            .FirstOrDefaultAsync(r => r.RegistrationId == registrationId, cancellationToken);
 }

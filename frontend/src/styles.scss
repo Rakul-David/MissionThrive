@@ -110,3 +110,61 @@ html, body {
     animation-duration: 0.01ms;
   }
 }
+
+/* ============ App-wide Material dark (navy/gold) form styling ============ */
+/* Applied globally so every form (public + admin) is consistent. */
+.mat-mdc-text-field-wrapper {
+  background-color: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+}
+
+.mdc-text-field--outlined .mdc-notched-outline__leading,
+.mdc-text-field--outlined .mdc-notched-outline__notch,
+.mdc-text-field--outlined .mdc-notched-outline__trailing {
+  border-color: rgba(212, 175, 55, 0.35) !important;
+}
+
+.mdc-text-field--focused .mdc-notched-outline__leading,
+.mdc-text-field--focused .mdc-notched-outline__notch,
+.mdc-text-field--focused .mdc-notched-outline__trailing {
+  border-color: var(--arise-gold-500) !important;
+  border-width: 2px !important;
+}
+
+input.mat-mdc-input-element {
+  color: var(--arise-white) !important;
+  caret-color: var(--arise-gold-400);
+}
+
+.mat-mdc-form-field-hint,
+.mat-mdc-form-field-icon-suffix .mat-icon {
+  color: var(--arise-white-70);
+}
+
+.mat-mdc-radio-button .mdc-form-field,
+.mat-mdc-checkbox .mdc-form-field {
+  color: var(--arise-white-85);
+}
+
+.mat-mdc-radio-button.mat-mdc-radio-checked .mdc-radio__outer-circle,
+.mat-mdc-radio-button.mat-mdc-radio-checked .mdc-radio__inner-circle {
+  border-color: var(--arise-gold-500) !important;
+  color: var(--arise-gold-500) !important;
+}
+
+.mat-mdc-checkbox-checked .mdc-checkbox__background {
+  background-color: var(--arise-gold-500) !important;
+  border-color: var(--arise-gold-500) !important;
+}
+
+.mat-mdc-checkbox-checked .mdc-checkbox__checkmark {
+  color: var(--arise-navy-950) !important;
+}
+
+/* Snackbar / toast contrast on the dark theme. */
+.mat-mdc-snack-bar-container .mdc-snackbar__surface {
+  background-color: var(--arise-navy-700) !important;
+}
+.mat-mdc-snack-bar-container .mdc-snackbar__label {
+  color: var(--arise-white) !important;
+}

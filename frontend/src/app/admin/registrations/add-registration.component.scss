@@ -1,0 +1,39 @@
+@use '../../../styles/variables' as v;
+
+:host {
+  display: block;
+}
+
+.page__top {
+  margin-bottom: 1.25rem;
+}
+
+.back-btn {
+  color: v.$gold-400 !important;
+  border-color: rgba(212, 175, 55, 0.5) !important;
+
+  mat-icon {
+    margin-right: 0.3rem;
+    font-size: 1.15rem;
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+}
+
+.page__title {
+  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+  color: v.$gold-500;
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.page__subtitle {
+  color: v.$white-70;
+  margin: 0.15rem 0 1.25rem;
+  font-size: 0.9rem;
+}
+
+.form-host {
+  max-width: 820px;
+}

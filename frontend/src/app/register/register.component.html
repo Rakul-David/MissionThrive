@@ -1,3 +1,4 @@
+@if (!embedded) {
 <section class="hero">
   <div class="hero__overlay"></div>
 
@@ -46,8 +47,9 @@
     </div>
   </div>
 </section>
+}
 
-<section class="registration-section">
+<section class="registration-section" [class.registration-section--embedded]="embedded">
   <mat-card class="registration-card">
     <mat-card-header>
       <mat-card-title class="registration-card__title">ARISE Registration</mat-card-title>
@@ -227,17 +229,18 @@
 
         <button
           mat-flat-button
-          color="accent"
           type="submit"
           class="submit-btn"
           [disabled]="isSubmitting"
         >
-          @if (isSubmitting) {
-            <mat-progress-spinner diameter="20" mode="indeterminate" class="submit-btn__spinner"></mat-progress-spinner>
-            <span>Submitting...</span>
-          } @else {
-            <span>Submit Registration</span>
-          }
+          <span class="submit-btn__content">
+            @if (isSubmitting) {
+              <mat-progress-spinner diameter="20" mode="indeterminate" class="submit-btn__spinner"></mat-progress-spinner>
+              <span>{{ embedded ? 'Saving...' : 'Submitting...' }}</span>
+            } @else {
+              <span>{{ embedded ? 'Save Registration' : 'Submit Registration' }}</span>
+            }
+          </span>
         </button>
       </form>
     </mat-card-content>

@@ -1,0 +1,15 @@
+<div class="page">
+  <div class="page__top">
+    <button mat-stroked-button class="back-btn" routerLink="/admin/registrations">
+      <mat-icon>arrow_back</mat-icon>
+      <span>Back to Registrations</span>
+    </button>
+  </div>
+
+  <h1 class="page__title">Add New Registration</h1>
+  <p class="page__subtitle">Create a registration on behalf of a participant.</p>
+
+  <div class="form-host">
+    <app-register [embedded]="true" (registered)="onRegistered()"></app-register>
+  </div>
+</div>

@@ -59,4 +59,16 @@ public class RegistrationService : IRegistrationService
 
     public Task<bool> MobileExistsAsync(string mobile, CancellationToken cancellationToken = default)
         => _repository.MobileExistsAsync(mobile, cancellationToken);
+
+    public async Task<IReadOnlyList<RegistrationListItemDto>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        var registrations = await _repository.GetAllAsync(cancellationToken);
+        return _mapper.Map<IReadOnlyList<RegistrationListItemDto>>(registrations);
+    }
+
+    public async Task<RegistrationDetailDto?> GetByIdAsync(long registrationId, CancellationToken cancellationToken = default)
+    {
+        var registration = await _repository.GetByIdAsync(registrationId, cancellationToken);
+        return registration is null ? null : _mapper.Map<RegistrationDetailDto>(registration);
+    }
 }

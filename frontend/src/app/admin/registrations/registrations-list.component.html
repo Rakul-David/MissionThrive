@@ -1,0 +1,95 @@
+<div class="page">
+  <div class="page__header">
+    <div>
+      <h1 class="page__title">Registrations</h1>
+      <p class="page__subtitle">All ARISE participant registrations</p>
+    </div>
+    <button mat-flat-button class="add-btn" routerLink="/admin/registrations/new">
+      <span class="add-btn__content">
+        <mat-icon>add</mat-icon>
+        <span>Add New Registration</span>
+      </span>
+    </button>
+  </div>
+
+  <div class="toolbar">
+    <mat-form-field appearance="outline" class="search-field" subscriptSizing="dynamic">
+      <mat-label>Search</mat-label>
+      <input matInput (keyup)="applyFilter($event)" placeholder="Name, email, mobile, occupation" />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+  </div>
+
+  <div class="table-wrap">
+    @if (isLoading()) {
+      <div class="state">
+        <mat-progress-spinner diameter="42" mode="indeterminate"></mat-progress-spinner>
+        <span>Loading registrations...</span>
+      </div>
+    } @else if (loadError()) {
+      <div class="state">
+        <mat-icon class="state__icon">error_outline</mat-icon>
+        <span>Could not load registrations.</span>
+        <button mat-stroked-button (click)="load()">Retry</button>
+      </div>
+    } @else {
+      <div class="table-scroll">
+        <table mat-table [dataSource]="dataSource" matSort class="reg-table">
+          <ng-container matColumnDef="fullName">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+            <td mat-cell *matCellDef="let row">{{ row.fullName }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="mobileNumber">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Mobile</th>
+            <td mat-cell *matCellDef="let row">{{ row.mobileNumber }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="emailAddress">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+            <td mat-cell *matCellDef="let row">{{ row.emailAddress }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="occupation">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Occupation</th>
+            <td mat-cell *matCellDef="let row">{{ row.occupation }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="createdDate">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Registered</th>
+            <td mat-cell *matCellDef="let row">{{ row.createdDate | date: 'dd MMM yyyy, h:mm a' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef class="actions-col">Actions</th>
+            <td mat-cell *matCellDef="let row" class="actions-col">
+              <button
+                mat-icon-button
+                class="view-btn"
+                (click)="view(row)"
+                matTooltip="View details"
+                aria-label="View registration"
+              >
+                <mat-icon>visibility</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns" class="reg-row" (click)="view(row)"></tr>
+
+          <tr class="empty-row" *matNoDataRow>
+            <td [attr.colspan]="displayedColumns.length">No registrations found.</td>
+          </tr>
+        </table>
+      </div>
+
+      <mat-paginator
+        [length]="total()"
+        [pageSizeOptions]="[10, 25, 50, 100]"
+        [pageSize]="10"
+        showFirstLastButtons
+      ></mat-paginator>
+    }
+  </div>
+</div>

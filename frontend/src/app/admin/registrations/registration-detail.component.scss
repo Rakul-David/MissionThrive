@@ -1,0 +1,156 @@
+@use '../../../styles/variables' as v;
+
+:host {
+  display: block;
+}
+
+.page__top {
+  margin-bottom: 1.25rem;
+}
+
+.back-btn {
+  color: v.$gold-400 !important;
+  border-color: rgba(212, 175, 55, 0.5) !important;
+
+  mat-icon {
+    margin-right: 0.3rem;
+    font-size: 1.15rem;
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+}
+
+.detail-card {
+  background: linear-gradient(180deg, v.$navy-900 0%, v.$navy-800 100%);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 16px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  max-width: 860px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    margin-bottom: 1.25rem;
+  }
+
+  &__name {
+    font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+    color: v.$gold-500;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  &__meta {
+    color: v.$white-70;
+    font-size: 0.85rem;
+    margin: 0.15rem 0 0;
+  }
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(212, 175, 55, 0.18);
+  color: v.$gold-400;
+  font-size: 1.6rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.detail-section {
+  margin-bottom: 1.5rem;
+
+  &__title {
+    color: v.$gold-400;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    margin: 0 0 0.75rem;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+
+  &--stacked {
+    margin-top: 0.75rem;
+  }
+
+  &__label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: v.$white-70;
+  }
+
+  &__value {
+    color: v.$white;
+    font-size: 0.98rem;
+    word-break: break-word;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: v.$gold-300;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.82rem;
+}
+
+.consent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #ff8a8a;
+
+  &--yes {
+    color: #7ee0a0;
+  }
+
+  mat-icon {
+    font-size: 1.2rem;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 3rem 1rem;
+  color: v.$white-70;
+
+  &__icon {
+    font-size: 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: #ff8a8a;
+  }
+}

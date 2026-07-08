@@ -1,0 +1,72 @@
+<div class="admin-shell">
+  <!-- Header -->
+  <header class="admin-header">
+    <button
+      mat-icon-button
+      class="admin-header__toggle"
+      type="button"
+      (click)="toggleSidebar()"
+      aria-label="Toggle navigation"
+    >
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <div class="admin-header__brand">
+      <img src="mission-thrive-emblem.png" alt="Mission THRIVE" width="36" height="36" />
+      <div class="admin-header__titles">
+        <span class="admin-header__title">ARISE</span>
+        <span class="admin-header__subtitle">Admin Console</span>
+      </div>
+    </div>
+
+    <span class="admin-header__spacer"></span>
+
+    <div class="admin-header__user">
+      @if (username()) {
+        <span class="admin-header__username">
+          <mat-icon>account_circle</mat-icon>
+          {{ username() }}
+        </span>
+      }
+      <button mat-stroked-button type="button" class="admin-header__logout" (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="admin-body">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" [class.admin-sidebar--open]="sidebarOpen()">
+      <nav class="admin-nav">
+        @for (item of navItems; track item.route) {
+          <a
+            class="admin-nav__item"
+            [routerLink]="item.route"
+            routerLinkActive="admin-nav__item--active"
+            (click)="closeSidebar()"
+          >
+            <mat-icon>{{ item.icon }}</mat-icon>
+            <span>{{ item.label }}</span>
+          </a>
+        }
+      </nav>
+    </aside>
+
+    <!-- Backdrop for mobile sidebar -->
+    @if (sidebarOpen()) {
+      <div class="admin-backdrop" (click)="closeSidebar()"></div>
+    }
+
+    <!-- Content -->
+    <main class="admin-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="admin-footer">
+    <span>&copy; {{ year }} Mission THRIVE · ARISE</span>
+    <span class="admin-footer__tagline">Transforming Lives Together</span>
+  </footer>
+</div>

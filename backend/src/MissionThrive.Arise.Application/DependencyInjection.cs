@@ -12,6 +12,7 @@ public static class DependencyInjection
         services.AddAutoMapper(cfg => { }, typeof(DependencyInjection).Assembly);
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
         services.AddScoped<IRegistrationService, RegistrationService>();
+        services.AddScoped<IAuthService, AuthService>();
 
         return services;
     }

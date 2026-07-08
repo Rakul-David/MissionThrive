@@ -280,11 +280,20 @@
   border-radius: 10px !important;
   background-color: v.$gold-500 !important;
   color: v.$navy-950 !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
+  cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+
+  /* Inner content fills the button and ignores pointer events, so a click
+     anywhere within the button boundary always triggers submit. */
+  &__content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
 
   &:hover:not([disabled]) {
     transform: translateY(-2px);
@@ -296,12 +305,29 @@
     transform: translateY(0);
   }
 
+  &:focus-visible {
+    outline: 3px solid rgba(212, 175, 55, 0.6);
+    outline-offset: 2px;
+  }
+
   &[disabled] {
     opacity: 0.65;
+    cursor: default;
   }
 
   &__spinner {
     display: inline-flex;
+  }
+}
+
+/* Embedded (admin) mode: drop the public page framing. */
+.registration-section--embedded {
+  padding: 0;
+  background: transparent;
+
+  .registration-card {
+    max-width: 100%;
+    animation: none;
   }
 }
 
