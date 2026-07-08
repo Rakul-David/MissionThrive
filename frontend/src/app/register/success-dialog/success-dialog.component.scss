@@ -1,0 +1,62 @@
+.success-dialog {
+  text-align: center;
+  padding: 1rem 0.5rem;
+  background: linear-gradient(180deg, #0a1128 0%, #0f1a3a 100%);
+  color: #ffffff;
+
+  &__icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.25rem;
+
+    mat-icon {
+      font-size: 4rem;
+      width: 4rem;
+      height: 4rem;
+      color: #d4af37;
+      filter: drop-shadow(0 4px 14px rgba(212, 175, 55, 0.45));
+      animation: success-check-pop 0.55s cubic-bezier(0.17, 0.67, 0.32, 1.4) 0.15s both;
+    }
+  }
+
+  @keyframes success-check-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.2) rotate(-25deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(0);
+    }
+  }
+
+  &__title {
+    color: #d4af37;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin-top: 0.5rem;
+  }
+
+  &__content {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    line-height: 1.6;
+
+    p {
+      margin: 0.4rem 0;
+    }
+  }
+
+  &__actions {
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  &__ok-btn {
+    min-width: 140px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    background-color: #d4af37 !important;
+    color: #0a1128 !important;
+  }
+}

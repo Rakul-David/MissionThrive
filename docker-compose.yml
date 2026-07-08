@@ -1,0 +1,58 @@
+# Local development / smoke-test stack — builds the images from source.
+# For production on the VPS, use deploy/docker-compose.yml (pulls prebuilt images).
+#
+#   docker compose up --build            # api + web (bring your own SQL)
+#   docker compose --profile db up --build   # also start a local SQL Server
+#
+# With the `db` profile, the API talks to the bundled SQL container `db`.
+# Without it, set DB_CONNECTION_STRING to point at your own SQL Server.
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: arise-db
+    profiles: ["db"]
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Your_Strong_Password1"
+    ports:
+      - "1433:1433"
+    volumes:
+      - arise-db-data:/var/opt/mssql
+    networks:
+      - arise
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: arise-api
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: ${DB_CONNECTION_STRING:-Server=db,1433;Database=MissionThriveArise;User Id=sa;Password=Your_Strong_Password1;TrustServerCertificate=True;Encrypt=False;}
+      RedirectUrl: ${REDIRECT_URL:-https://missionthrive.org/thank-you}
+      Cors__AllowedOrigins__0: ${PUBLIC_ORIGIN:-http://localhost:8080}
+    networks:
+      - arise
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: arise-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+    networks:
+      - arise
+
+volumes:
+  arise-db-data:
+
+networks:
+  arise:
+    driver: bridge

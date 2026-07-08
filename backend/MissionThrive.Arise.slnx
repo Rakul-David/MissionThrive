@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MissionThrive.Arise.Api/MissionThrive.Arise.Api.csproj" />
+    <Project Path="src/MissionThrive.Arise.Application/MissionThrive.Arise.Application.csproj" />
+    <Project Path="src/MissionThrive.Arise.Domain/MissionThrive.Arise.Domain.csproj" />
+    <Project Path="src/MissionThrive.Arise.Infrastructure/MissionThrive.Arise.Infrastructure.csproj" />
+  </Folder>
+</Solution>

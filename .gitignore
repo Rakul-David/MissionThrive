@@ -1,0 +1,26 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# .NET
+backend/**/bin/
+backend/**/obj/
+
+# Angular / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Misc
+*.log
+.imgtool/
+
+# Secrets / local env (never commit real credentials; .env.example is fine)
+.env
+**/.env
+*.env
+!**/.env.example
+
+# Local tooling / editor config
+.claude/

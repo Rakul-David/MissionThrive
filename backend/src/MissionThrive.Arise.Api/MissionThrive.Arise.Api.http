@@ -1,0 +1,6 @@
+@MissionThrive.Arise.Api_HostAddress = http://localhost:5160
+
+GET {{MissionThrive.Arise.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

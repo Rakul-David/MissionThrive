@@ -1,0 +1,112 @@
+// Include theming for Angular Material with `mat.theme()`.
+@use '@angular/material' as mat;
+
+:root {
+  --arise-navy-950: #060a1a;
+  --arise-navy-900: #0a1128;
+  --arise-navy-800: #0f1a3a;
+  --arise-navy-700: #16234d;
+  --arise-gold-500: #d4af37;
+  --arise-gold-400: #e6c65c;
+  --arise-gold-300: #f2dd94;
+  --arise-white: #ffffff;
+  --arise-white-70: rgba(255, 255, 255, 0.7);
+  --arise-white-85: rgba(255, 255, 255, 0.85);
+}
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        theme-type: dark,
+        primary: mat.$yellow-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+
+  // Override system tokens with the ARISE brand palette (dark navy + gold).
+  --mat-sys-primary: var(--arise-gold-500);
+  --mat-sys-on-primary: var(--arise-navy-950);
+  --mat-sys-surface: var(--arise-navy-900);
+  --mat-sys-on-surface: var(--arise-white);
+  --mat-sys-surface-container: var(--arise-navy-800);
+  --mat-sys-surface-container-high: var(--arise-navy-700);
+  --mat-sys-outline: rgba(212, 175, 55, 0.4);
+}
+
+body {
+  color-scheme: dark;
+  background-color: var(--arise-navy-950);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+  font-family: 'Roboto', 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, app-root {
+  min-height: 100%;
+}
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* ============ Success dialog: opaque backdrop + pop-in ============ */
+/* Rendered in the CDK overlay, so these must live in global styles. */
+.cdk-overlay-container .arise-dialog-backdrop {
+  background:
+    radial-gradient(ellipse at center, rgba(15, 26, 58, 0.96) 0%, rgba(6, 10, 26, 0.99) 70%) !important;
+  backdrop-filter: blur(6px);
+  animation: arise-backdrop-fade 0.35s ease-out both;
+}
+
+.arise-success-dialog-panel {
+  .mat-mdc-dialog-surface {
+    border-radius: 22px;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(212, 175, 55, 0.12);
+    overflow: visible;
+    background: linear-gradient(180deg, var(--arise-navy-900) 0%, var(--arise-navy-800) 100%);
+  }
+
+  /* pop the whole dialog into the centre */
+  .mat-mdc-dialog-container {
+    animation: arise-pop-in 0.5s cubic-bezier(0.17, 0.67, 0.32, 1.3) both;
+  }
+}
+
+@keyframes arise-backdrop-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes arise-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.9);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arise-success-dialog-panel .mat-mdc-dialog-container,
+  .cdk-overlay-container .arise-dialog-backdrop {
+    animation-duration: 0.01ms;
+  }
+}

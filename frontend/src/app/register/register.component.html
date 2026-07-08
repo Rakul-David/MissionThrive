@@ -1,0 +1,245 @@
+<section class="hero">
+  <div class="hero__overlay"></div>
+
+  <div class="hero__content">
+    <img
+      class="hero__logo"
+      src="mission-thrive-horizontal.png"
+      alt="Mission THRIVE — Transforming Lives Together"
+      width="900"
+      height="294"
+    />
+
+    <h1 class="hero__title">ARISE</h1>
+    <p class="hero__conducted">Conducted by Mission THRIVE</p>
+    <p class="hero__subtitle">Impact a Generation. Awaken Calling. Raise Leaders.</p>
+
+    <div class="event-card">
+      <div class="event-card__item">
+        <mat-icon aria-hidden="true">place</mat-icon>
+        <div class="event-card__text">
+          <span class="event-card__label">Location</span>
+          <span class="event-card__value">Chennai</span>
+        </div>
+      </div>
+      <div class="event-card__item">
+        <mat-icon aria-hidden="true">event</mat-icon>
+        <div class="event-card__text">
+          <span class="event-card__label">Date</span>
+          <span class="event-card__value">25 July 2026</span>
+        </div>
+      </div>
+      <div class="event-card__item">
+        <mat-icon aria-hidden="true">schedule</mat-icon>
+        <div class="event-card__text">
+          <span class="event-card__label">Time</span>
+          <span class="event-card__value">9:00 AM to 4:30 PM</span>
+        </div>
+      </div>
+      <div class="event-card__item">
+        <mat-icon aria-hidden="true">translate</mat-icon>
+        <div class="event-card__text">
+          <span class="event-card__label">Language</span>
+          <span class="event-card__value">English &amp; Tamil</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="registration-section">
+  <mat-card class="registration-card">
+    <mat-card-header>
+      <mat-card-title class="registration-card__title">ARISE Registration</mat-card-title>
+      <mat-card-subtitle class="registration-card__subtitle">
+        Join us in raising the next generation of leaders.
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="registration-form" novalidate>
+
+        <!-- Full Name -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Full Name</mat-label>
+          <input matInput formControlName="fullName" required />
+          @if (form.get('fullName')?.hasError('required') && form.get('fullName')?.touched) {
+            <mat-error>Full name is required.</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Mobile Number -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Mobile Number</mat-label>
+          <input matInput appDigitsOnly formControlName="mobileNumber" maxlength="10" inputmode="numeric" required />
+          @if (form.get('mobileNumber')?.pending) {
+            <mat-hint>Checking availability...</mat-hint>
+          }
+          @if (form.get('mobileNumber')?.hasError('required') && form.get('mobileNumber')?.touched) {
+            <mat-error>Mobile number is required.</mat-error>
+          } @else if (form.get('mobileNumber')?.hasError('tenDigitNumber') && form.get('mobileNumber')?.touched) {
+            <mat-error>Mobile number must be exactly 10 digits.</mat-error>
+          } @else if (form.get('mobileNumber')?.hasError('mobileTaken')) {
+            <mat-error>This mobile number has already been registered.</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- WhatsApp Number -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>WhatsApp Number (Only if different from Mobile Number)</mat-label>
+          <input matInput appDigitsOnly formControlName="whatsAppNumber" maxlength="10" inputmode="numeric" />
+          @if (form.get('whatsAppNumber')?.hasError('tenDigitNumber') && form.get('whatsAppNumber')?.touched) {
+            <mat-error>WhatsApp number must be exactly 10 digits.</mat-error>
+          } @else if (form.get('whatsAppNumber')?.hasError('sameAsMobile')) {
+            <mat-error>WhatsApp number cannot be same as Mobile number.</mat-error>
+          }
+        </mat-form-field>
+
+        <!-- Email Address -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email Address</mat-label>
+          <input matInput type="email" formControlName="emailAddress" required />
+          @if (form.get('emailAddress')?.pending) {
+            <mat-hint>Checking availability...</mat-hint>
+          }
+          @if (form.get('emailAddress')?.hasError('required') && form.get('emailAddress')?.touched) {
+            <mat-error>Email address is required.</mat-error>
+          } @else if (form.get('emailAddress')?.hasError('email') && form.get('emailAddress')?.touched) {
+            <mat-error>Please enter a valid email address.</mat-error>
+          } @else if (form.get('emailAddress')?.hasError('emailTaken')) {
+            <mat-error>This email address has already been registered.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-divider class="section-divider"></mat-divider>
+
+        <!-- Occupation -->
+        <div class="form-section">
+          <label class="form-section__question">
+            What best describes your current occupation or professional background?
+          </label>
+          <mat-radio-group formControlName="occupation" class="radio-column">
+            @for (option of occupationOptions; track option) {
+              <mat-radio-button [value]="option">{{ option }}</mat-radio-button>
+            }
+          </mat-radio-group>
+          @if (form.get('occupation')?.value === otherOption) {
+            <mat-form-field appearance="outline" class="full-width other-field">
+              <mat-label>Please Specify</mat-label>
+              <input matInput formControlName="occupationOther" required />
+              @if (form.get('occupationOther')?.hasError('required') && form.get('occupationOther')?.touched) {
+                <mat-error>Please specify your occupation.</mat-error>
+              }
+            </mat-form-field>
+          }
+        </div>
+
+        <mat-divider class="section-divider"></mat-divider>
+
+        <!-- Current Engagement -->
+        <div class="form-section">
+          <label class="form-section__question">
+            In what capacity are you currently engaging with, mentoring, serving, or influencing the next generation?
+          </label>
+          <div class="checkbox-column">
+            @for (option of engagementOptions; track option) {
+              <mat-checkbox
+                [checked]="isEngagementChecked(option)"
+                (change)="onEngagementToggle(option, $event.checked)"
+              >
+                {{ option }}
+              </mat-checkbox>
+            }
+          </div>
+          @if (form.get('engagementTypes')?.hasError('minSelection') && form.get('engagementTypes')?.touched) {
+            <div class="field-error">Please select at least one option.</div>
+          }
+          @if (isEngagementChecked(otherOption)) {
+            <mat-form-field appearance="outline" class="full-width other-field">
+              <mat-label>Please Specify</mat-label>
+              <input matInput formControlName="engagementOther" required />
+              @if (form.get('engagementOther')?.hasError('required') && form.get('engagementOther')?.touched) {
+                <mat-error>Please specify your engagement.</mat-error>
+              }
+            </mat-form-field>
+          }
+        </div>
+
+        <mat-divider class="section-divider"></mat-divider>
+
+        <!-- Referral Source -->
+        <div class="form-section">
+          <label class="form-section__question">How did you hear about ARISE?</label>
+          <mat-radio-group formControlName="referralSource" class="radio-column">
+            @for (option of referralSourceOptions; track option) {
+              <mat-radio-button [value]="option">{{ option }}</mat-radio-button>
+            }
+          </mat-radio-group>
+          @if (form.get('referralSource')?.value === otherOption) {
+            <mat-form-field appearance="outline" class="full-width other-field">
+              <mat-label>Please Specify</mat-label>
+              <input matInput formControlName="referralSourceOther" required />
+              @if (form.get('referralSourceOther')?.hasError('required') && form.get('referralSourceOther')?.touched) {
+                <mat-error>Please specify how you heard about ARISE.</mat-error>
+              }
+            </mat-form-field>
+          }
+        </div>
+
+        <mat-divider class="section-divider"></mat-divider>
+
+        <!-- Referral Person -->
+        <div class="form-section">
+          <label class="form-section__question">Who referred or recommended ARISE? (Optional)</label>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Referral Person</mat-label>
+            <input matInput formControlName="referralPerson" placeholder="Enter Name" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Referred / Recommended Person Mobile Number</mat-label>
+            <input
+              matInput
+              appDigitsOnly
+              formControlName="referralPersonMobile"
+              maxlength="10"
+              inputmode="numeric"
+              placeholder="Optional"
+            />
+            @if (form.get('referralPersonMobile')?.hasError('tenDigitNumber') && form.get('referralPersonMobile')?.touched) {
+              <mat-error>Please enter a valid 10-digit mobile number.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <mat-divider class="section-divider"></mat-divider>
+
+        <!-- Consent -->
+        <div class="form-section consent-section">
+          <mat-checkbox formControlName="consentGiven">
+            I consent to being contacted by the ARISE team via phone, email, or messaging services regarding this
+            program and relevant updates.
+          </mat-checkbox>
+          @if (form.get('consentGiven')?.hasError('required') && form.get('consentGiven')?.touched) {
+            <div class="field-error">Consent is required to submit this registration.</div>
+          }
+        </div>
+
+        <button
+          mat-flat-button
+          color="accent"
+          type="submit"
+          class="submit-btn"
+          [disabled]="isSubmitting"
+        >
+          @if (isSubmitting) {
+            <mat-progress-spinner diameter="20" mode="indeterminate" class="submit-btn__spinner"></mat-progress-spinner>
+            <span>Submitting...</span>
+          } @else {
+            <span>Submit Registration</span>
+          }
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</section>
