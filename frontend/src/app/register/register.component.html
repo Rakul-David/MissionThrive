@@ -50,6 +50,38 @@
 }
 
 <section class="registration-section" [class.registration-section--embedded]="embedded">
+  @if (!embedded) {
+  <mat-card class="registration-card registration-closed">
+    <mat-card-content>
+      <div class="registration-closed__content">
+        <mat-icon class="registration-closed__icon" aria-hidden="true">event_busy</mat-icon>
+        <h2 class="registration-closed__title">Registration Closed</h2>
+
+        <p class="registration-closed__lead">
+          Thank you for your incredible response! Registration for this event is now closed.
+        </p>
+
+        <p class="registration-closed__text">
+          But this is only the beginning. Mission Thrive will be back soon with our next event in a
+          new location — and who knows, it might be in your hometown! 🌍
+        </p>
+
+        <p class="registration-closed__text">
+          Stay connected and follow us on
+          <a
+            class="registration-closed__link"
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Instagram</a>
+          for upcoming events, announcements, and registration updates.
+        </p>
+
+        <p class="registration-closed__signoff">Until then — Rise Above. Lead Beyond.</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+  } @else {
   <mat-card class="registration-card">
     <mat-card-header>
       <mat-card-title class="registration-card__title">ARISE Registration</mat-card-title>
@@ -245,4 +277,5 @@
       </form>
     </mat-card-content>
   </mat-card>
+  }
 </section>
