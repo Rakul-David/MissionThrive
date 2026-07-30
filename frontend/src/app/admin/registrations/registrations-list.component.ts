@@ -11,7 +11,7 @@ import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
-import { RegistrationListItem } from '../models/admin.models';
+import { RegistrationDetail, RegistrationListItem } from '../models/admin.models';
 import { AdminRegistrationsService } from '../services/admin-registrations.service';
 
 @Component({
@@ -43,6 +43,8 @@ export class RegistrationsListComponent implements AfterViewInit {
   readonly isLoading = signal(true);
   readonly loadError = signal(false);
   readonly total = signal(0);
+  readonly isExporting = signal(false);
+  readonly exportError = signal(false);
 
   @ViewChild(MatSort) sort!: MatSort;
   @ViewChild(MatPaginator) paginator!: MatPaginator;
@@ -83,5 +85,78 @@ export class RegistrationsListComponent implements AfterViewInit {
 
   view(row: RegistrationListItem): void {
     this.router.navigate(['/admin/registrations', row.registrationId]);
+  }
+
+  exportToExcel(): void {
+    if (this.isExporting()) {
+      return;
+    }
+    this.isExporting.set(true);
+    this.exportError.set(false);
+    this.service.getAllDetails().subscribe({
+      next: (details) => {
+        this.buildAndDownloadWorkbook(details)
+          .catch(() => this.exportError.set(true))
+          .finally(() => this.isExporting.set(false));
+      },
+      error: () => {
+        this.exportError.set(true);
+        this.isExporting.set(false);
+      }
+    });
+  }
+
+  private async buildAndDownloadWorkbook(details: RegistrationDetail[]): Promise<void> {
+    const XLSX = await import('xlsx');
+
+    const header = [
+      'ID',
+      'Full Name',
+      'Mobile Number',
+      'WhatsApp Number',
+      'Email Address',
+      'Occupation',
+      'Occupation (Other)',
+      'Engagement Types',
+      'Engagement (Other)',
+      'Referral Source',
+      'Referral Source (Other)',
+      'Referral Person',
+      'Referral Person Mobile',
+      'Consent Given',
+      'Registered On'
+    ];
+
+    const rows = details.map((d) => [
+      d.registrationId,
+      d.fullName ?? '',
+      d.mobileNumber ?? '',
+      d.whatsAppNumber ?? '',
+      d.emailAddress ?? '',
+      d.occupation ?? '',
+      d.occupationOther ?? '',
+      (d.engagementTypes ?? []).join(', '),
+      d.engagementOther ?? '',
+      d.referralSource ?? '',
+      d.referralSourceOther ?? '',
+      d.referralPerson ?? '',
+      d.referralPersonMobile ?? '',
+      d.consentGiven ? 'Yes' : 'No',
+      d.createdDate ? new Date(d.createdDate).toLocaleString() : ''
+    ]);
+
+    const worksheet = XLSX.utils.aoa_to_sheet([header, ...rows]);
+    worksheet['!cols'] = header.map((_, index) => ({
+      wch: Math.max(
+        header[index].length,
+        ...rows.map((row) => String(row[index] ?? '').length)
+      ) + 2
+    }));
+
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'Registrations');
+
+    const stamp = new Date().toISOString().slice(0, 10);
+    XLSX.writeFile(workbook, `arise-registrations-${stamp}.xlsx`);
   }
 }
